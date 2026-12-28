@@ -20,6 +20,9 @@ distribution:
   - name: jsonschema
     access_url: https://github.com/lmodel/gist/blob/main/project/jsonschema/gist.schema.json
     media_type: application/schema+json
+  - name: linkml (merged)
+    access_url: https://github.com/lmodel/gist/blob/main/project/linkml/gist.merged.linkml.yaml
+    media_type: application/yaml
   - name: owl
     access_url: https://github.com/lmodel/gist/blob/main/project/owl/gist.owl.ttl
     media_type: text/turtle
@@ -28,6 +31,9 @@ distribution:
     media_type: application/yaml
   - name: protobuf
     access_url: https://github.com/lmodel/gist/blob/main/project/protobuf/gist.proto
+  - name: rdf
+    access_url: https://github.com/lmodel/gist/blob/main/project/rdf/gist.ttl
+    media_type: text/turtle
   - name: shacl
     access_url: https://github.com/lmodel/gist/blob/main/project/shacl/gist.shacl.ttl
     media_type: text/turtle
@@ -46,12 +52,14 @@ derivedFrom:
   - https://w3id.org/lmodel/gist/knowledge/datasets/gist-linkml-schema
 generated:
   by: process:ktl-librarian
-  at: "2026-10-27T14:09:11Z"
+  at: "2026-12-28T14:33:30Z"
 status: draft
 verified:
   - by: process:ktl-librarian
     at: "2026-10-16T23:47:53Z"
 sources:
+  - resource: project.justfile
+    title: the gen-merged-schema and gen-rdf recipes, which write artefacts gen-project does not
   - resource: .linkml/generators.yaml
     title: gen-project's settings, named by LINKML_GENERATORS_CONFIG_YAML in config.public.mk
   - resource: config.public.mk
@@ -74,6 +82,8 @@ sources:
 The recipe moves the Python dataclasses into `src/gist/datamodel/gist.py` and writes a Pydantic model beside it as `gist_pydantic.py`. It then rewrites `project/owl/gist.owl.ttl` with a separate `gen-owl` call whose flags come from `LINKML_GENERATORS_OWL_ARGS` in `config.public.mk`, so those flags, not `.linkml/generators.yaml`, shape the published OWL. Three of those flags leave out the restrictions that only repeat a property's range or a minimum of none.
 
 `gen-project` and the separate `gen-owl` call both keep gist's own IRIs for gist's terms. The SHACL shapes are this project's, and their IRIs are in `gist_linkml:` (`gist_linkml:PersonShape` targets `gist:Person`).
+
+Two more recipes write further artefacts into `project/` that `gen-project` does not: `gen-merged-schema` writes `project/linkml/gist.merged.linkml.yaml`, one LinkML YAML with every import merged, and `gen-rdf` writes `project/rdf/gist.ttl`, the schema as RDF Turtle, since LinkML's own rdf generator is switched off in `gen-project`. Neither runs as part of `gen-project` or CI, so `just verify-generated` does not check either.
 
 Each class's definition repeats every slot it inherits, so the JSON Schema, the Pydantic module and the SHACL shapes are about 5 MB, 7 MB and 2.4 MB.
 
