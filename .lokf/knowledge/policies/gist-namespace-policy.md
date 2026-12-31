@@ -28,7 +28,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T18:37:55Z"
+    at: "2026-12-28T14:33:30Z"
 ---
 
 # gist namespace policy

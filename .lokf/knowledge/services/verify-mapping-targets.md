@@ -6,23 +6,23 @@ title: Mapping target checker
 description: Network command-line check (scripts/verify_mapping_targets.py, run as just verify-mapping-targets) that every SSSOM object term exists in the target it names, an lmodel schema or DPV's Turtle file, at a pinned commit.
 resource: scripts/verify_mapping_targets.py
 tags:
-- cli
+  - cli
 dependsOn:
-- https://w3id.org/lmodel/gist/knowledge/datasets/gist-cdm-mappings
-- https://w3id.org/lmodel/gist/knowledge/datasets/gist-dpvs-mappings
-- https://w3id.org/lmodel/gist/knowledge/datasets/gist-iso22989-mappings
-- https://w3id.org/lmodel/gist/knowledge/references/common-domain-model
-- https://w3id.org/lmodel/gist/knowledge/references/dpvs
-- https://w3id.org/lmodel/gist/knowledge/references/iso22989
+  - https://w3id.org/lmodel/gist/knowledge/datasets/gist-cdm-mappings
+  - https://w3id.org/lmodel/gist/knowledge/datasets/gist-dpvs-mappings
+  - https://w3id.org/lmodel/gist/knowledge/datasets/gist-iso22989-mappings
+  - https://w3id.org/lmodel/gist/knowledge/references/common-domain-model
+  - https://w3id.org/lmodel/gist/knowledge/references/dpvs
+  - https://w3id.org/lmodel/gist/knowledge/references/iso22989
 relatedTo:
-- https://w3id.org/lmodel/gist/knowledge/services/verify-mappings
+  - https://w3id.org/lmodel/gist/knowledge/services/verify-mappings
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T15:54:12Z"
 status: draft
 verified:
-- by: process:ktl-librarian
-  at: "2026-10-16T23:47:53Z"
+  - by: process:ktl-librarian
+    at: "2026-12-28T14:33:30Z"
 ---
 
 # Mapping target checker

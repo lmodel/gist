@@ -16,7 +16,7 @@ references:
   - https://w3id.org/lmodel/gist/knowledge/datasets/gist-lokf-copy
 generated:
   by: process:ktl-librarian
-  at: "2026-10-27T08:54:25Z"
+  at: "2026-12-28T14:33:30Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -31,6 +31,8 @@ The package version comes from the git tag through `uv-dynamic-versioning`. `pyp
 2. Write the change under `## [Unreleased]` in `CHANGELOG.md`, and type the commit and the pull-request title `feat:`, `fix:` or `security:`, or mark any type breaking with a `!`. A `BREAKING CHANGE` footer marks a commit breaking too. Other types release nothing. The `plan` job refuses a releasing pull request whose changelog section is empty or whose title carries no releasing type.
 3. Merge to `main`. The `release` job, in the `release` Environment, retitles the section `## [X.Y.Z] - YYYY-MM-DD`, commits `CHANGELOG.md`, tags `vX.Y.Z` and publishes the GitHub Release from that text. While below 1.0.0, `.releaserc.json` makes a breaking change a minor bump.
 4. Once the `PYPI_RELEASE_ENABLED` repository variable is `true`, the same job dispatches `.github/workflows/pypi-publish.yaml` on the new tag, which builds with `uv build` and uploads to PyPI through trusted publishing in the `pypi-release` environment (`https://pypi.org/p/gist-linkml`). PyPI accepts the first upload only once a pending trusted publisher for `gist-linkml` naming that workflow and environment is registered there.
+
+Once `KNOWLEDGE_RELEASE_ENABLED` is `true`, the same job also dispatches `knowledge-release.yaml`, which attaches a zip of the `.lokf/` knowledge bundle to the release.
 
 With the variable on, a `v*` tag that a person pushes uploads to TestPyPI instead, unless it is the baseline, and a release published by hand in the GitHub UI uploads to PyPI. With it unset, `pypi-publish.yaml` skips every trigger.
 

@@ -14,7 +14,7 @@ sources:
   - resource: project.justfile
     title: the gen-lokf-copy recipe, its lokf variable and the rule that picks gist's top classes
   - resource: .lokf/pyproject.toml
-    title: the lokf 0.9.0 floor
+    title: the lokf 0.12.0 floor
   - resource: .github/workflows/main.yaml
     title: the CI step that builds the copy
   - resource: https://lokf.nolan-nichols.com/toolkit/adapt/
@@ -25,8 +25,7 @@ references:
   - https://w3id.org/lmodel/gist/knowledge/playbooks/release
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T18:37:55Z"
-  revision: 0d7b36b8f1f0e4d13061f8cf001ab864bbdea4e5
+  at: "2026-12-28T14:33:30Z"
 status: draft
 ---
 
@@ -34,7 +33,7 @@ status: draft
 
 LinkML merges every imported element name into one namespace, and keeps the definition from the last import. A LOKF domain schema imports LOKF's `lokf.yaml`, and the classes its concepts name must descend from LOKF's `Concept`. The [gist LinkML schema](gist-linkml-schema.md) shares five names with `lokf.yaml` (`Person`, `Organization`, `name`, `description` and `license`), and none of gist's classes descends from `Concept`. So a domain schema cannot import `gist_core.yaml` as it is.
 
-The LOKF copy is `gist_core.yaml` as `lokf adapt` rewrites it. adapt is in lokf from 0.9.0, the floor that `.lokf/pyproject.toml` sets. It makes these changes, and lists them in a note in the copy's header:
+The LOKF copy is `gist_core.yaml` as `lokf adapt` rewrites it. adapt is in lokf from 0.9.0; `.lokf/pyproject.toml` now pins the floor at 0.12.0. It makes these changes, and lists them in a note in the copy's header:
 
 - It renames the five shared names. `Person` becomes `GistPerson`, `Organization` becomes `GistOrganization`, and `name`, `description` and `license` become `gist_name`, `gist_description` and `gist_license`. Each keeps its gist IRI and its title, and lists its old name as an alias.
 - It re-roots gist's 19 top classes on `Concept`. These are the classes with no parent that are not a mixin, leaving out `Any`. So a concept may name any gist class except the `GistThing` mixin and `Any` as its `type`, for example `type: Requirement`. A slot ranged over a gist class then takes the IRI of the concept it names, and `lokf validate --check-refs` checks that the concept exists.

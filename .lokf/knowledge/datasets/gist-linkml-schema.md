@@ -51,6 +51,9 @@ sources:
     title: the lint rules, LinkML's recommended set less no_xsd_int_type
   - resource: docs/about.md
     title: how the classes carry gist's properties, and where the schema is stricter than gist
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-28T14:33:30Z"
 ---
 
 # gist LinkML schema

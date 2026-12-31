@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-28
+
+* **Changed**: the LOKF copy's lokf floor is 0.12.0, not 0.9.0; `.lokf/pyproject.toml` raised it since this concept was written.
+* **Changed**: `gen-merged-schema` and `gen-rdf`, two recipes `gen-project` does not run, write `project/linkml/gist.merged.linkml.yaml` and `project/rdf/gist.ttl`; the page now lists both and says CI does not check them.
+* **Changed**: the release job also dispatches `knowledge-release.yaml` once `KNOWLEDGE_RELEASE_ENABLED` is true, attaching the knowledge bundle zip to the release; `semantic-release.yml` does this beside the PyPI and LOKF-copy dispatches.
+
 ## 2026-11-15
 
 * **Changed**: The documentation site and the sources map describe the Hugo build that replaced the Astro one.
